@@ -15,20 +15,8 @@ import {
 } from './data/portfolioData';
 
 function getInitialTheme() {
-  if (typeof window === 'undefined') {
-    return 'dark';
-  }
-
-  try {
-    const savedTheme = window.localStorage.getItem(THEME_KEY);
-    if (savedTheme === 'dark' || savedTheme === 'light') {
-      return savedTheme;
-    }
-  } catch {
-    // no-op: default to dark theme if storage is unavailable
-  }
-
-  return 'dark';
+  if (typeof window === 'undefined') return 'dark';
+  return window.localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
 }
 
 function App() {
@@ -42,13 +30,8 @@ function App() {
   const contributionColor = '5a6d45'; // Use same color palette for both themes
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-
-    try {
-      window.localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      // no-op: allow rendering even when storage is blocked
-    }
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem(THEME_KEY, theme);
   }, [theme]);
 
   useEffect(() => {
@@ -62,9 +45,22 @@ function App() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'));
-  }, []);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [menuOpen]);
 
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
@@ -105,6 +101,14 @@ function App() {
             </button>
           </div>
           <div className={`nav-wrap ${menuOpen ? 'open' : ''}`}>
+            <button
+              className="mobile-nav-close"
+              type="button"
+              onClick={closeMenu}
+              aria-label="Close navigation"
+            >
+              ×
+            </button>
             <nav id="primary-nav" aria-label="Primary">
               <ul className="nav-list">
                 {nav.map(([label, href]) => (
@@ -128,11 +132,11 @@ function App() {
                 <div className="hero-content-panel">
                   <div className="hero-name-text">
                     <h1>Aman Raj</h1>
-                    <p className="eyebrow">Software Engineer</p>
+                    <p className="eyebrow">Founder &amp; Full-Stack AI Engineer</p>
                   </div>
                   <p className="tagline">
-                    A full-stack software engineer focused on scalable web apps,
-                    healthcare interoperability, and AI-powered products.
+                    Building healthcare AI products, interoperable clinical systems,
+                    and scalable software for modern care.
                   </p>
                   <div className="hero-social-chips">
                     <a
@@ -142,30 +146,14 @@ function App() {
                       rel="noopener noreferrer"
                     >
                       <img
-                        src="https://cdn.simpleicons.org/github/c9cec5"
+                        src="/assets/github-mark-black.svg"
                         alt=""
                         aria-hidden="true"
                         className="social-chip-logo"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                       />
                       <span>GitHub</span>
-                    </a>
-                    <a
-                      className="social-chip"
-                      href="https://leetcode.com/amanKIIT"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <img
-                        src="https://cdn.simpleicons.org/leetcode/c9cec5"
-                        alt=""
-                        aria-hidden="true"
-                        className="social-chip-logo"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span>LeetCode</span>
                     </a>
                   </div>
                   <div className="hero-actions">
@@ -328,10 +316,10 @@ function App() {
                   {project.github ? (
                     <a href={project.github} target="_blank" rel="noopener noreferrer" className="github-logo-link">
                       <img
-                        src="https://cdn.simpleicons.org/github/f5f5f5"
+                        src="/assets/github-mark-white.svg"
                         alt="GitHub"
                         className="github-logo"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                       />
                     </a>
@@ -437,21 +425,22 @@ function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <p></p>
-          <button
-            className="theme-toggle footer-theme-toggle"
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-          >
-            <span>{theme === 'light' ? 'Dark' : 'Light'} Mode</span>
-            <strong>{theme === 'light' ? '◐' : '◑'}</strong>
-          </button>
+          <p>© {currentYear} Aman Raj</p>
+          <div className="footer-actions">
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={() => setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light')}
+              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            >
+              {theme === 'light' ? 'Dark mode' : 'Light mode'}
+            </button>
+            <a href="#home" className="back-to-top">Back to top ↑</a>
+          </div>
         </div>
       </footer>
 
-      <div className={`floating-blog ${isBlogOpen ? 'open' : ''}`}>
+      <div className={`floating-blog ${isBlogOpen ? 'open' : ''} ${menuOpen ? 'menu-open' : ''}`}>
         <button
           type="button"
           className="floating-blog-toggle"

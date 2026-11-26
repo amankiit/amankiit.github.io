@@ -3,35 +3,52 @@ import articlesData from './articles.json';
 export const THEME_KEY = 'aman-portfolio-theme';
 
 export const summaryParagraphs = [
-  'Full-Stack Software Engineer with hands-on experience in building scalable web applications using React.js, Node.js, Express.js, Django, and RESTful APIs. Proficient in JavaScript, Python, MySQL, MongoDB, Redis, JWT/OAuth authentication, AI/LLM integrations, NLP, Machine Learning and AWS cloud services. Strong focus on clean code, MVC architecture, Agile methodologies, and problem-solving.',
+  'Founder &amp; Full-Stack AI Software Engineer with hands-on experience building and delivering healthcare AI applications using Large Language Models (LLMs). Proficient in Python, JavaScript, React.js, Node.js, Express.js, Django, and AWS. Experienced in developing HIPAA-compliant AI solutions, integrating EHR systems using HL7 FHIR/SMART on FHIR, and deploying AI-powered clinical documentation, transcription, screening, coding, and clinical decision support systems. Experienced in delivering B2B healthcare AI and technology solutions to 100+ clients, with a strong foundation in scalable system design, REST APIs, healthcare interoperability, and end-to-end AI application development.',
 ];
 
 export const technicalSkills = [
   ['Languages', 'JavaScript, Python, HTML, CSS'],
-  ['Frontend', 'React.js'],
-  ['Backend', 'Node.js, Express.js, Django'],
+  ['Frontend Frameworks', 'React.js'],
+  ['Backend Frameworks', 'Node.js, Express.js, Django, FastAPI'],
   ['Databases', 'MySQL, PostgreSQL, MongoDB, Redis'],
-  ['Tools', 'Git, GitHub, Docker, Postman, Jira'],
+  ['Developer Tools', 'Git, GitHub, Docker, Postman, Jira'],
   ['Cloud', 'AWS'],
 ];
 
 export const coreConcepts = [
-  'RESTful APIs',
+  'REST APIs',
   'WebSockets',
   'Webhooks',
-  'Authentication & Authorization',
-  'AI/LLM Integrations',
+  'JWT/OAuth',
+  'AI',
+  'LLMs',
+  'Prompt Engineering',
+  'AI Agents',
   'RAG (Retrieval-Augmented Generation)',
   'NLP',
-  'Machine Learning',
   'Responsive Design',
   'Agile/Scrum',
-  'CI/CD Concepts',
+  'CI/CD',
   'HL7 FHIR',
   'HIPAA Compliance',
 ];
 
 export const experience = [
+  {
+    role: 'Founder & CEO',
+    org: 'Omiihealth',
+    location: 'Bhubaneswar, India',
+    period: 'April 2026 - Present',
+    highlights: [
+      'Founded and lead Omiihealth, a healthcare technology company focused on AI-powered clinical solutions, healthcare interoperability, and intelligent healthcare software.',
+      'Lead the design and development of scalable healthcare platforms, AI applications, and clinical workflows using React.js, Node.js, Python, Django, FastAPI, and modern cloud technologies.',
+      'Delivered AI-powered screening solutions for hospitals that conduct patient interviews, analyze presenting conditions, generate structured clinical assessments, and map clinical findings to standardized ICD-10-CM and SNOMED CT codes.',
+      'Integrated AI-powered healthcare solutions, including clinical decision support, medical documentation, SOAP note generation, speech-to-text, and intelligent healthcare agents using LLMs, RAG, NLP, and AI orchestration.',
+      'Integrated EHR and healthcare systems using HL7 FHIR/SMART on FHIR standards to enable secure clinical data exchange and healthcare interoperability.',
+      'Delivered healthcare technology and clinical solution services to 100+ clients, supporting organizations with AI integration, healthcare software development, EHR interoperability, and digital health solutions.',
+      'Participated in B2B healthcare AI talent outsourcing and technology delivery, providing specialized AI engineering and healthcare technology expertise to organizations seeking scalable clinical AI solutions.',
+    ],
+  },
   {
     role: 'Associate Software Engineer',
     org: 'Hale Healthcare IT Labs',
@@ -138,12 +155,12 @@ export const ventures = [
     linkLabel: 'Visit Omiihealth',
   },
   {
-    title: 'HedgeFMX',
-    label: 'Macroeconomics & Finance Research',
+    title: 'HL7 AI Challenge 2026',
+    label: 'Healthcare Interoperability',
     description:
-      'Sharing independent perspectives on macroeconomics, financial markets, cryptocurrency and the ideas shaping the global economy.',
-    href: 'https://www.youtube.com/@hedgeFMX',
-    linkLabel: 'Watch on YouTube',
+      'Exploring AI-driven healthcare interoperability through the HL7 AI Challenge 2026.',
+    href: 'https://github.com/amankiit/HL7-AI-Challenge-2026/blob/main/safeguarding%20PHI%20in%20AI%20era.pdf',
+    linkLabel: 'View on GitHub',
   },
 ];
 
